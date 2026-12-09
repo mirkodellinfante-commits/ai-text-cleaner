@@ -7,7 +7,6 @@
   <meta name="description" content="Clean up text copied from ChatGPT, Claude, or Gemini in one click. Remove asterisks, emojis, markdown symbols, extra spaces, and change text case instantly.">
   <meta name="keywords" content="AI text cleaner, remove chatgpt markdown, strip asterisks from text, remove emojis from text, format AI text online">
   
-  <!-- Structured Data for Google SEO -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -187,61 +186,69 @@
       let text = input.value;
 
       if (document.getElementById('optHeaders').checked) {
-Usa il codice con cautela.
-text = text.replace(/^#{1,6}\s+/gm, '');
-text = text.replace(/^[-_]{3,}\s$/gm, '');
-}
-if (document.getElementById('optLinks').checked) {
-text = text.replace(/([^]+)]\([^)]+\)/g, '$1');
-}
-if (document.getElementById('optBold').checked) {
-text = text.replace(/**(.?)**/g, '$1');
-text = text.replace(/*(.?)*/g, '$1');
-text = text.replace(/(.*?)/g, '$1');
-text = text.replace(/(.*?)/g, '$1');
-text = text.replace(/([^]+)`/g, '$1');
-}
-if (document.getElementById('optBullets').checked) {
-text = text.replace(/^\s*[-*+•]\s+/gm, '');
-}
-if (document.getElementById('optEmojis').checked) {
-text = text.replace(/[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\u{FE0F}]/gu, '');
-}
-if (document.getElementById('optSpaces').checked) {
-text = text.replace(/[ \t]+/g, ' ');
-text = text.replace(/\n{3,}/g, '\n\n');
-text = text.split('\n').map(line => line.trim()).join('\n');
-}
-input.value = text.trim();
-updateStats();
-}
-function transformCase(type) {
-if (!input.value.trim()) return;
-saveState();
-let text = input.value;
-if (type === 'upper') {
-text = text.toUpperCase();
-} else if (type === 'lower') {
-text = text.toLowerCase();
-} else if (type === 'sentence') {
-text = text.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, c => c.toUpperCase());
-} else if (type === 'title') {
-text = text.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
-}
-input.value = text;
-updateStats();
-}
-function copyText() {
-if (!input.value) return;
-navigator.clipboard.writeText(input.value);
-const btn = document.getElementById('copyBtn');
-const original = btn.textContent;
-btn.textContent = 'Copied!';
-setTimeout(() => btn.textContent = original, 1500);
-}
-function clearText() {
-if (!input.value) return;
-saveState();
-input.value = '';
-updateStats();
-}
+        text = text.replace(/^#{1,6}\s+/gm, '');
+        text = text.replace(/^[-_*]{3,}\s*$/gm, '');
+      }
+      if (document.getElementById('optLinks').checked) {
+        text = text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+      }
+      if (document.getElementById('optBold').checked) {
+        text = text.replace(/\*\*(.*?)\*\*/g, '$1');
+        text = text.replace(/\*(.*?)\*/g, '$1');
+        text = text.replace(/__(.*?)__/g, '$1');
+        text = text.replace(/_(.*?)_/g, '$1');
+        text = text.replace(/`([^`]+)`/g, '$1');
+      }
+      if (document.getElementById('optBullets').checked) {
+        text = text.replace(/^\s*[-*+•]\s+/gm, '');
+      }
+      if (document.getElementById('optEmojis').checked) {
+        text = text.replace(/[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\u{FE0F}]/gu, '');
+      }
+      if (document.getElementById('optSpaces').checked) {
+        text = text.replace(/[ \t]+/g, ' ');
+        text = text.replace(/\n{3,}/g, '\n\n');
+        text = text.split('\n').map(line => line.trim()).join('\n');
+      }
+
+      input.value = text.trim();
+      updateStats();
+    }
+
+    function transformCase(type) {
+      if (!input.value.trim()) return;
+      saveState();
+      let text = input.value;
+
+      if (type === 'upper') {
+        text = text.toUpperCase();
+      } else if (type === 'lower') {
+        text = text.toLowerCase();
+      } else if (type === 'sentence') {
+        text = text.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, c => c.toUpperCase());
+      } else if (type === 'title') {
+        text = text.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+      }
+
+      input.value = text;
+      updateStats();
+    }
+
+    function copyText() {
+      if (!input.value) return;
+      navigator.clipboard.writeText(input.value);
+      const btn = document.getElementById('copyBtn');
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = original, 1500);
+    }
+
+    function clearText() {
+      if (!input.value) return;
+      saveState();
+      input.value = '';
+      updateStats();
+    }
+  </script>
+</body>
+</html>
