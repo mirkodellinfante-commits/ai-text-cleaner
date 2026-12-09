@@ -3,8 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free AI Text Cleaner – Remove Markdown & Formatting Online</title>
-  <meta name="description" content="Clean up text copied from ChatGPT, Claude, or Gemini in one click. Remove asterisks, markdown symbols, extra spaces, and count words instantly.">
+  <title>Free AI Text Cleaner – Remove Markdown, Emojis & Formatting Online</title>
+  <meta name="description" content="Clean up text copied from ChatGPT, Claude, or Gemini in one click. Remove asterisks, emojis, markdown symbols, extra spaces, and change text case instantly.">
+  <meta name="keywords" content="AI text cleaner, remove chatgpt markdown, strip asterisks from text, remove emojis from text, format AI text online">
+  
+  <!-- Structured Data for Google SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Text Cleaner & Formatter",
+    "description": "Free browser-based tool to remove markdown symbols, asterisks, and emojis from AI-generated text.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
   <style>
     :root {
       --primary: #2563eb;
@@ -14,53 +33,85 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
+      --accent-bg: #eff6ff;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.6; }
-    .container { max-width: 850px; margin: 0 auto; }
+    .container { max-width: 880px; margin: 0 auto; }
     header { text-align: center; margin-bottom: 24px; }
-    h1 { font-size: 1.8rem; margin-bottom: 8px; }
-    .subtitle { color: var(--muted); margin: 0; }
-    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    textarea { width: 100%; height: 220px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; resize: vertical; margin-bottom: 14px; }
+    h1 { font-size: 1.9rem; margin-bottom: 8px; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); margin: 0; font-size: 1.05rem; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    textarea { width: 100%; height: 240px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; resize: vertical; margin-bottom: 16px; line-height: 1.5; }
     textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
-    .options { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; font-size: 0.9rem; }
-    .options label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
-    .btn-group { display: flex; gap: 10px; }
-    button { padding: 10px 18px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: 0.2s; }
+    
+    .section-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; margin-bottom: 8px; display: block; }
+    .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 18px; font-size: 0.92rem; background: var(--bg); padding: 14px; border-radius: 8px; border: 1px solid var(--border); }
+    .options label { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+    .options input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+
+    .case-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center; }
+    .btn-small { padding: 6px 12px; font-size: 0.85rem; background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 6px; cursor: pointer; font-weight: 500; transition: 0.15s; }
+    .btn-small:hover { background: #e2e8f0; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 16px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    button.main-btn { padding: 11px 20px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: 0.2s; }
     .btn-primary { background: var(--primary); color: white; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-secondary { background: #e2e8f0; color: var(--text); }
     .btn-secondary:hover { background: #cbd5e1; }
-    .stats { font-size: 0.85rem; color: var(--muted); }
-    .guide { margin-top: 40px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
-    .guide h2 { font-size: 1.3rem; margin-top: 0; }
-    .guide h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+    .btn-outline:hover { background: var(--bg); color: var(--text); }
+    .btn-outline:disabled { opacity: 0.5; cursor: not-allowed; }
+    .stats { font-size: 0.88rem; color: var(--muted); font-weight: 500; }
+
+    .guide { margin-top: 36px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    .guide h2 { font-size: 1.4rem; margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .guide h3 { font-size: 1.1rem; margin-top: 22px; margin-bottom: 6px; }
+    .faq-item { margin-bottom: 16px; }
+    .faq-q { font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .faq-a { color: var(--muted); margin: 0; }
+
+    footer { text-align: center; margin-top: 36px; padding: 20px 0; color: var(--muted); font-size: 0.9rem; }
+    .kofi-link { display: inline-block; margin-top: 8px; padding: 8px 16px; background: var(--accent-bg); color: var(--primary); text-decoration: none; border-radius: 20px; font-weight: 600; border: 1px solid #bfdbfe; transition: 0.2s; }
+    .kofi-link:hover { background: #dbeafe; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>AI Text Cleaner & Formatter</h1>
-      <p class="subtitle">Remove ChatGPT asterisks, markdown symbols, and messy spacing in one click.</p>
+      <p class="subtitle">Strip ChatGPT asterisks, emojis, markdown symbols, and messy spacing in one click.</p>
     </header>
 
     <main class="tool-box">
-      <textarea id="inputText" placeholder="Paste your AI-generated text here..."></textarea>
+      <textarea id="inputText" placeholder="Paste your text from ChatGPT, Claude, or Gemini here..."></textarea>
 
+      <span class="section-label">1. Cleanup Filters</span>
       <div class="options">
         <label><input type="checkbox" id="optBold" checked> Remove **bold** & *italics*</label>
-        <label><input type="checkbox" id="optHeaders" checked> Remove # headings</label>
+        <label><input type="checkbox" id="optHeaders" checked> Remove # headings & --- dividers</label>
         <label><input type="checkbox" id="optSpaces" checked> Fix extra spaces & blank lines</label>
-        <label><input type="checkbox" id="optBullets"> Convert bullets (- / *) to clean lines</label>
+        <label><input type="checkbox" id="optEmojis"> Remove AI emojis (🚀✨💡)</label>
+        <label><input type="checkbox" id="optBullets"> Strip bullet points (- / *)</label>
+        <label><input type="checkbox" id="optLinks"> Keep link text only [text](url)</label>
+      </div>
+
+      <span class="section-label">2. Quick Case Converters (Optional)</span>
+      <div class="case-tools">
+        <button class="btn-small" onclick="transformCase('upper')">UPPERCASE</button>
+        <button class="btn-small" onclick="transformCase('lower')">lowercase</button>
+        <button class="btn-small" onclick="transformCase('sentence')">Sentence case</button>
+        <button class="btn-small" onclick="transformCase('title')">Title Case</button>
       </div>
 
       <div class="actions">
         <div class="btn-group">
-          <button class="btn-primary" onclick="cleanText()">Clean Text</button>
-          <button class="btn-secondary" onclick="copyText()" id="copyBtn">Copy Result</button>
-          <button class="btn-secondary" onclick="clearText()">Clear</button>
+          <button class="main-btn btn-primary" onclick="cleanText()">Clean Text</button>
+          <button class="main-btn btn-secondary" onclick="copyText()" id="copyBtn">Copy Result</button>
+          <button class="main-btn btn-outline" onclick="undoText()" id="undoBtn" disabled>Undo</button>
+          <button class="main-btn btn-outline" onclick="clearText()">Clear</button>
         </div>
         <div class="stats" id="stats">0 words | 0 characters</div>
       </div>
@@ -68,23 +119,58 @@
 
     <section class="guide">
       <h2>Why Use an AI Text Cleaner?</h2>
-      <p>When you copy text directly from AI tools like ChatGPT, Claude, or Gemini, it often comes packed with raw Markdown formatting such as double asterisks (**), hashtags (###), and inconsistent line breaks. Pasting this into Word, Google Docs, or emails requires tedious manual editing.</p>
+      <p>When you copy responses directly from AI assistants like ChatGPT, Claude, or Gemini, the text is formatted in raw Markdown. Pasting double asterisks (<code>**</code>), hashtags (<code>###</code>), horizontal rules (<code>---</code>), and excessive emojis into Google Docs, Microsoft Word, or emails looks unprofessional and takes time to fix manually.</p>
       
-      <h3>How to Clean Your Text in 3 Simple Steps</h3>
+      <h3>How to Format AI Text in 3 Steps</h3>
       <ol>
-        <li><strong>Paste your text:</strong> Copy the response from your AI assistant and paste it into the box above.</li>
-        <li><strong>Choose your filters:</strong> Select whether you want to strip bold markers, headings, or extra whitespace.</li>
-        <li><strong>Click Clean & Copy:</strong> Hit "Clean Text" to format it instantly, then click "Copy Result" to paste it anywhere.</li>
+        <li><strong>Paste your content:</strong> Drop your raw AI output into the text box above.</li>
+        <li><strong>Select your filters:</strong> Choose which symbols, emojis, or spacing issues you want to remove.</li>
+        <li><strong>Clean & Copy:</strong> Click <em>Clean Text</em> and hit <em>Copy Result</em> to paste clean plain text anywhere.</li>
       </ol>
 
-      <h3>100% Private & Browser-Based</h3>
-      <p>Your text never leaves your device. All formatting happens locally inside your web browser using lightweight JavaScript, ensuring total privacy and instant speed.</p>
+      <h3>Frequently Asked Questions</h3>
+      
+      <div class="faq-item">
+        <p class="faq-q">Is my text saved or sent to any server?</p>
+        <p class="faq-a">No. This tool runs 100% locally in your web browser using JavaScript. Your text never leaves your device, making it safe for sensitive work or school documents.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">Does this work with Claude, Gemini, and Copilot?</p>
+        <p class="faq-a">Yes. All major AI chatbots use standard Markdown syntax for bolding, lists, and headers, so this cleaner works seamlessly across all of them.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">Is this tool completely free?</p>
+        <p class="faq-a">Yes, it is 100% free with no daily limits, sign-ups, or hidden paywalls.</p>
+      </div>
     </section>
+
+    <footer>
+      <div>Built by an independent student developer • Fast, Private & Free</div>
+      <a href="#" class="kofi-link" target="_blank" rel="noopener">☕ Support this free tool</a>
+    </footer>
   </div>
 
   <script>
     const input = document.getElementById('inputText');
     const stats = document.getElementById('stats');
+    const undoBtn = document.getElementById('undoBtn');
+    let previousState = '';
+
+    function saveState() {
+      previousState = input.value;
+      undoBtn.disabled = false;
+    }
+
+    function undoText() {
+      if (previousState !== '') {
+        input.value = previousState;
+        previousState = '';
+        undoBtn.disabled = true;
+        updateStats();
+      }
+    }
 
     function updateStats() {
       const text = input.value.trim();
@@ -96,42 +182,66 @@
     input.addEventListener('input', updateStats);
 
     function cleanText() {
+      if (!input.value.trim()) return;
+      saveState();
       let text = input.value;
 
       if (document.getElementById('optHeaders').checked) {
-        text = text.replace(/^#{1,6}\s+/gm, '');
-      }
-      if (document.getElementById('optBold').checked) {
-        text = text.replace(/\*\*(.*?)\*\*/g, '$1');
-        text = text.replace(/\*(.*?)\*/g, '$1');
-        text = text.replace(/__(.*?)__/g, '$1');
-        text = text.replace(/_(.*?)_/g, '$1');
-      }
-      if (document.getElementById('optBullets').checked) {
-        text = text.replace(/^\s*[-*+]\s+/gm, '');
-      }
-      if (document.getElementById('optSpaces').checked) {
-        text = text.replace(/[ \t]+/g, ' ');
-        text = text.replace(/\n{3,}/g, '\n\n');
-        text = text.split('\n').map(line => line.trim()).join('\n');
-      }
-
-      input.value = text.trim();
-      updateStats();
-    }
-
-    function copyText() {
-      if (!input.value) return;
-      navigator.clipboard.writeText(input.value);
-      const btn = document.getElementById('copyBtn');
-      btn.textContent = 'Copied!';
-      setTimeout(() => btn.textContent = 'Copy Result', 1500);
-    }
-
-    function clearText() {
-      input.value = '';
-      updateStats();
-    }
-  </script>
-</body>
-</html>
+Usa il codice con cautela.
+text = text.replace(/^#{1,6}\s+/gm, '');
+text = text.replace(/^[-_]{3,}\s$/gm, '');
+}
+if (document.getElementById('optLinks').checked) {
+text = text.replace(/([^]+)]\([^)]+\)/g, '$1');
+}
+if (document.getElementById('optBold').checked) {
+text = text.replace(/**(.?)**/g, '$1');
+text = text.replace(/*(.?)*/g, '$1');
+text = text.replace(/(.*?)/g, '$1');
+text = text.replace(/(.*?)/g, '$1');
+text = text.replace(/([^]+)`/g, '$1');
+}
+if (document.getElementById('optBullets').checked) {
+text = text.replace(/^\s*[-*+•]\s+/gm, '');
+}
+if (document.getElementById('optEmojis').checked) {
+text = text.replace(/[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\u{FE0F}]/gu, '');
+}
+if (document.getElementById('optSpaces').checked) {
+text = text.replace(/[ \t]+/g, ' ');
+text = text.replace(/\n{3,}/g, '\n\n');
+text = text.split('\n').map(line => line.trim()).join('\n');
+}
+input.value = text.trim();
+updateStats();
+}
+function transformCase(type) {
+if (!input.value.trim()) return;
+saveState();
+let text = input.value;
+if (type === 'upper') {
+text = text.toUpperCase();
+} else if (type === 'lower') {
+text = text.toLowerCase();
+} else if (type === 'sentence') {
+text = text.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, c => c.toUpperCase());
+} else if (type === 'title') {
+text = text.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+}
+input.value = text;
+updateStats();
+}
+function copyText() {
+if (!input.value) return;
+navigator.clipboard.writeText(input.value);
+const btn = document.getElementById('copyBtn');
+const original = btn.textContent;
+btn.textContent = 'Copied!';
+setTimeout(() => btn.textContent = original, 1500);
+}
+function clearText() {
+if (!input.value) return;
+saveState();
+input.value = '';
+updateStats();
+}
